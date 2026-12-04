@@ -1,58 +1,143 @@
-Control Center 4.0, uyumlu Clevo tabanlı laptoplar için OEM Control Center gerektirmeyen bağımsız bir kontrol merkezidir. Donanım erişimi, OEM arayüzü veya ikinci Control Center geri getirmeden gömülü/headless FnKey.exe + AcpiBridge1 ve InsydeDCHU.dll üzerinden yapılır.
+# [Proje] CLEVO & Monster Control Center 4.0 Custom – Gelişmiş Hepsi Bir Arada Yönetim Merkezi
 
-UAC’sız otomatik başlatma için Task Scheduler kullanır; reboot sonrası uygulama sistem tepsisinde başlar ve tepsi ikonundan öne getirilebilir.
+Merhaba arkadaşlar,
 
-Temel donanım kontrolü
-Güç modları: Sessiz / Dengeli / Performans
-CPU, GPU, fan, bellek, pil, klavye ve güç durumu için gerçek donanım geri okuma
-Soğutma kontrolü: otomatik, maksimum ve özel fan eğrileri
-Fan hızı ve EC fan tablosu görünümü
-Parlaklık kontrolü
-Ekran yenileme hızı ve ekran modu yönetimi
-Klavye arka ışık seviyesi
-RGB renk kontrolü
-Klavye efektleri: cycle, breathe, uyku zamanlayıcı, hassas seviye
-Tercihler: Fn kilidi, Win kilidi, tuş değişimi, touchpad, kamera, uçak modu
-Pil ve şarj bilgisi
-Overclock / VBIOS / firmware ile ilgili sayfalar
-Gaming mode ve oyun başlatıcı entegrasyonu
-Donanım izleme ve PresentMon tabanlı metrikler
-OSD / uygulama içi bildirimler
-Gerçek uygulama içi Fluent OSD flyout
-Konum, stil, saydamlık, ölçek, süre, animasyon, easing, köşe yarıçapı, gölge ve üst highlight ayarları
-OSD olayları: lock keys, güç modu, pil, fan, klavye, parlaklık, touchpad, uçak modu, mute, ses, track, playback, medya detayları, ekran yenileme hızı, ekran görüntüsü, mikrofon ve çıkış cihazı
-Tümünü göster / tümünü gizle olay anahtarları
-Ayrı OSD Menüsü sayfası
-Önizleme, sürükle-yerleştir ve konumu sıfırlama
-Uygulama davranışları
-Sistem tepsisinde çalışma
-Tray’e gizleme / kapatınca tray’e alma
-Tray menüsü: aç, ayarlar, OSD menüsü, OSD ayarları, güç modları, uçak modu, fan max, OSD aç/kapat, ekran görüntüsü, Steam profili, çıkış
-Global kısayollar
-Ayarların kalıcı saklanması
-Türkçe / İngilizce dil desteği
-Özel uygulama ikonu, kimlik ve Liquid Glass / Fluent arayüz
-Gerçek medya oturumu detayları
-Göster/gizle/navigasyon/durum okuma için IPC komutları
-Yeni bakım ve kurtarma özellikleri
-Sistem Bakımı sekmesi: DISM, SFC, Windows Update tarama, winget güncelleme, winget kaynak yenileme, chkdsk, Windows Update önbelleği sıfırlama, DNS temizleme, ağ sıfırlama, bileşen temizliği, geçici dosya temizliği, Windows Defender imza güncelleme
-Komut çıktısının yakalanması ve Başarılı / Hata / Yeniden başlatma gerekiyor durumu
-Program Kurulumu sekmesi: resmi kaynaklardan winget veya doğrudan üretici installer ile yaygın uygulamaları kur/güncelle
-Kendi ikonlarıyla Chrome web uygulamaları: Instagram, Netflix, YouTube, YouTube Music, Apple TV+, Gmail
-Chrome web uygulamaları normal Chrome profili kullanır; mevcut oturum/giriş bilgileri görünür
-Başlatma / UAC yönetimi
-InsydeDCHU donanım erişimi için requireAdministrator korunur
-Elevated başlatma için HKCU Run kullanılmaz
-İki scheduled task oluşturulur:
-ControlCenter4Startup: oturum açmada highest yetkiyle tepside gizli başlatır
-ControlCenter4Open: mevcut pencereyi öne getirir veya görünür başlatır
-Masaüstü ve Başlat menüsü kısayolları UAC penceresi olmadan elevated görevi tetikler
-“Dosya konumunu aç” hedefi C:\Program Files\ControlCenter4 klasörüdür
-Notlar
-Sahte başarı yok: değerler ve aksiyonlar gerçek Windows, WMI, registry, donanım ve API kaynaklarından gelir.
-IPC write komutları yazma sonrası geri okuma yapar.
-U+FFFD mojibake düzeltildi.
-L.cs içinde case-sensitive duplicate key yok.
-Final paketler Setup, Portable ve Project ZIP olarak sunulur.
-kbdclass.sys
-Control Center 4.0, OEM Control Center’ın çakışan klavye/fonksiyon tuşu sürücü yığınına dayanmaz. Donanım kontrolünü InsydeDCHU.dll + AcpiBridge1 + headless FnKey.exe ile yapar; bu sayede kbdclass.sys kaynaklı klavye/fonksiyon tuşu çakışmalarına OEM Control Center kurmadan çözüm sunar.
+CLEVO tabanlı dizüstü bilgisayarlar ve özellikle Monster'ın CLEVO kasa kullanan modelleri için hazırladığım **Control Center 4.0 Custom** projemi paylaşmak istiyorum.
+
+Amacım, farklı yazılımlara dağılmış donanım kontrollerini, sistem izleme araçlarını ve Windows yardımcı programlarını modern, kapsamlı ve kullanımı kolay tek bir arayüzde birleştirmek.
+
+Standart bir kontrol merkezi görünümünün ötesine geçerek günlük kullanım, oyun, performans yönetimi ve sistem bakımı için kapsamlı bir yönetim yazılımı hazırladım.
+
+## 🖥️ Test edilen cihaz
+
+- Monster Abra A5 V17.2
+- CLEVO NH58HKQ kasa
+- Projenin referans ve test cihazı bu modeldir.
+- CLEVO tabanlı Monster dizüstü bilgisayarlar hedeflenmektedir.
+
+## ✨ Öne çıkan özellikler
+
+### Güç ve performans yönetimi
+- Pil Tasarrufu, Sessiz, Dengeli ve Performans modları
+- Güç profillerine özel fan davranışları
+- CPU Boost kontrolü
+- NVIDIA GPU güç limiti yönetimi
+- NVIDIA Dynamic Boost durumu
+- Ekran yenileme hızı yönetimi
+
+### Gelişmiş soğutma kontrolü
+- CPU ve GPU fanlarının ayrı yönetimi
+- Otomatik fan kontrolü
+- Özel fan eğrileri oluşturma
+- Maksimum fan modu
+- Anlık sıcaklık ve RPM takibi
+- Güç modlarına özel soğutma profilleri
+
+### Donanım izleme ve OSD
+- Gerçek zamanlı CPU ve GPU sıcaklıkları
+- İşlemci ve ekran kartı kullanım oranları
+- RAM kullanımı
+- Fan devirleri
+- CPU ve GPU güç tüketimi
+- FPS, ortalama FPS, 1% Low ve 0.1% Low
+- Özelleştirilebilir oyun içi OSD
+- OSD konum, boyut, opaklık ve animasyon seçenekleri
+- Gösterilecek metrikleri kullanıcı belirleyebilir
+
+### Klavye ve RGB kontrolü
+- RGB renk ve parlaklık ayarları
+- Sabit renk, nefes, renk döngüsü ve spektrum efektleri
+- CPU yükü ve sıcaklığına bağlı efektler
+- Yazma ve müzik efektleri
+- Otomatik aydınlatma kapatma zamanlayıcısı
+
+### Pil yönetimi
+- Gerçek zamanlı pil durumu
+- Pil sağlığı ve kapasite analizi
+- FlexiCharger desteği
+- Şarj sınırı yönetimi
+- Günlük pil kullanım grafikleri
+- Şarj geçmişi ve voltaj takibi
+
+### Oyun yönetimi
+- Oyun başlatma merkezi
+- Otomatik oyun algılama
+- Oyuna özel performans profilleri
+- Oyun açıldığında profil uygulama
+- Oyun kapandığında önceki profile geri dönme
+
+### Ses geliştirme
+- FxSound entegrasyonu
+- Gelişmiş ekolayzer kontrolleri
+- Ana kazanç ve ses dengesi
+- Filtre Q ayarı
+- Netlik, ortam ve surround efektleri
+- Dinamik güçlendirme ve bas kontrolü
+- Hazır ses profilleri
+
+### Windows sistem bakımı
+- DISM ile Windows onarımı
+- SFC sistem dosyası doğrulaması
+- Windows Update kontrolü
+- Disk hata kontrolü
+- DNS önbelleği temizleme
+- Ağ sıfırlama
+- Windows bileşen deposu temizliği
+- Winget üzerinden uygulama güncelleme
+- Toplu bakım işlemleri
+
+### Program kurulum merkezi
+- Google Chrome
+- Epic Games Launcher
+- GOG Galaxy
+- Google Drive
+- Intel Driver & Support Assistant
+- Internet Download Manager
+- Logitech G HUB
+- Diğer Winget destekli uygulamalar
+
+### Ek araçlar ve otomasyon
+- Otomatik bilgisayar kapatma zamanlayıcısı
+- Uygulama olaylarına bağlı otomasyon kuralları
+- CPU, GPU, RAM ve disk kullanım takibi
+- Uygulama ve işlem analizleri
+
+### Özelleştirme ve gelişmiş ayarlar
+- Birden fazla arayüz teması
+- Özel vurgu renkleri
+- Sıvı cam (Glass) görünümü
+- Özelleştirilebilir OSD menüsü
+- Fn tuş kilidi
+- Windows tuş kilidi
+- Caps Lock, Num Lock ve Scroll Lock kontrolleri
+- Kamera, dokunmatik yüzey ve uçak modu kontrolleri
+- Klavye ve fare filtre onarımı
+
+### BIOS ve ekran profilleri
+- Modlu BIOS dosyası
+- Modlu VBIOS dosyası
+- ICC ekran renk profili
+
+**Önemli:** Bu bölümde sunulan BIOS ve VBIOS dosyaları yalnızca Monster Abra A5 V17.2 (CLEVO NH58HKQ) cihazı için hazırlanmıştır. Başka modellerde kullanılmamalıdır. Uygulama bu dosyaları kendiliğinden yüklemez veya flash işlemi gerçekleştirmez.
+
+## 🎨 Arayüz
+
+Control Center 4.0 Custom, modern ve özelleştirilebilir bir arayüzle tasarlanmıştır. Kullanıcılar tema, vurgu rengi, görünüm ve OSD davranışlarını kendi tercihlerine göre düzenleyebilir.
+
+Ekran görüntülerini konu içerisinde paylaşıyorum.
+
+## 📌 Projenin amacı
+
+Farklı yazılımlara ihtiyaç duymadan mümkün olduğunca fazla kontrolü tek bir merkezde sunmak.
+
+Bu proje CLEVO tabanlı Monster cihazlar için geliştirilmiş bağımsız bir çalışmadır. Monster veya CLEVO'nun resmî yazılımı değildir.
+
+## 💬 Geri bildirim ve geliştirme
+
+Projeyi geliştirmeye devam ediyorum. Özellikle farklı CLEVO tabanlı Monster modellerinden gelecek uyumluluk geri bildirimleri benim için önemli.
+
+Deneyen arkadaşların cihaz modelini, Windows sürümünü ve çalışan veya sorun yaşanan özellikleri paylaşmasını rica ederim.
+
+Geri bildirimler doğrultusunda geliştirmelere devam edeceğim.
+
+**Control Center 4.0 Custom**
